@@ -287,5 +287,5 @@ PRODUCT_VENDOR_PROPERTIES += drm.service.enabled=true
 PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER := true
 
 
-# EWA Desktop OS
+# EWA OS
 $(call inherit-product-if-exists, vendor/ewaerp/ewaerp.mk)
