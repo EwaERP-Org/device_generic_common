@@ -130,16 +130,10 @@ PRODUCT_PACKAGES += \
     ip \
     sleep \
     tcpdump \
-    libbt-vendor \
     iw \
     iw_vendor \
     iw_common \
     external_iw_license
-
-# aptX/aptX HD encoders
-PRODUCT_PACKAGES += \
-    libaptX_encoder \
-    libaptXHD_encoder
 
 ## Enable hidden features on Android
 PRODUCT_PACKAGES += \
