@@ -25,11 +25,6 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@6.0-impl \
     android.hardware.soundtrigger@2.3-impl
 
-# Bluetooth HAL
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth@1.1-service.vbt \
-    android.hardware.bluetooth@1.1-service.btlinux
-
 # Camera HAL
 PRODUCT_PACKAGES += \
     camera.device@3.2-impl \
