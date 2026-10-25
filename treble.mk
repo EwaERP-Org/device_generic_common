@@ -25,12 +25,6 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@6.0-impl \
     android.hardware.soundtrigger@2.3-impl
 
-# Camera HAL
-PRODUCT_PACKAGES += \
-    camera.device@3.2-impl \
-    android.hardware.camera.provider@2.4-impl \
-    android.hardware.camera.provider@2.4-service
-
 # Media codec
 PRODUCT_PACKAGES += \
     android.hardware.media.c2@1.1-service \
