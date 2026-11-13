@@ -14,6 +14,11 @@
 # limitations under the License.
 #
 
+# Modified by EWA ERP, 2026-10:
+#  - Do not ship FFmpeg codecs
+#  - No Bluetooth vendor library and aptX encoders
+#  - No camera HAL
+
 # Common packages for Android-x86 platform.
 
 PRODUCT_PACKAGES := \

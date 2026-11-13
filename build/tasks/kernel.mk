@@ -8,6 +8,11 @@
 #      http://www.apache.org/licenses/LICENSE-2.0
 #
 
+# Modified by EWA ERP, 2026-10:
+#  - kernel.mk: copy firmware only if device/generic/firmware is present
+#  - kernel: no source tree path in external kernel modules
+#  - kernel: map paths in debug info of external modules too
+
 TARGET_CLANG_PATH := prebuilts/clang/host/linux-x86/clang-r498229b/bin
 
 ifneq ($(TARGET_NO_KERNEL),true)

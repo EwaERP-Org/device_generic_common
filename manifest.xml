@@ -1,3 +1,7 @@
+<!-- Modified by EWA ERP, 2026-10:
+     - No Bluetooth
+     - No camera HAL -->
+
 <manifest version="1.0" type="device">
     <hal format="hidl">
         <name>android.hardware.audio</name>

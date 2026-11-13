@@ -14,6 +14,8 @@
      limitations under the License.
 -->
 
+<!-- Modified by EWA ERP, 2026-10: Do not ship FFmpeg codecs. -->
+
 <!--
 <!DOCTYPE MediaCodecs [
 <!ELEMENT Include EMPTY>

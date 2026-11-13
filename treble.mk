@@ -1,3 +1,8 @@
+# Modified by EWA ERP, 2026-10:
+#  - Do not ship FFmpeg codecs
+#  - No Bluetooth
+#  - No camera HAL
+
 # Graphics HAL
 PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@2.0-impl-2.1 \

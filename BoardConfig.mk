@@ -1,3 +1,7 @@
+# Modified by EWA ERP, 2026-10:
+#  - Include EWA Desktop OS configuration from vendor/ewaerp
+#  - Rename the system to EWA OS
+
 #
 # BoardConfig.mk for x86 platform
 #

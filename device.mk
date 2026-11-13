@@ -14,6 +14,12 @@
 # limitations under the License.
 #
 
+# Modified by EWA ERP, 2026-10:
+#  - Include EWA Desktop OS configuration from vendor/ewaerp
+#  - Rename the system to EWA OS
+#  - No Bluetooth
+#  - No camera HAL
+
 PRODUCT_DIR := $(dir $(lastword $(filter-out device/common/%,$(filter device/%,$(ALL_PRODUCTS)))))
 
 # A/B
