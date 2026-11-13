@@ -12,6 +12,8 @@
 #  - kernel.mk: copy firmware only if device/generic/firmware is present
 #  - kernel: no source tree path in external kernel modules
 #  - kernel: map paths in debug info of external modules too
+# Modified by EWA ERP, 2026-11: leave out the external kernel modules listed in
+# EWAERP_KERNEL_MODULES_EXCLUDE (vendor/ewaerp)
 
 TARGET_CLANG_PATH := prebuilts/clang/host/linux-x86/clang-r498229b/bin
 
@@ -101,6 +103,8 @@ ifneq ($(MOD_ENABLED),)
 KERNEL_MODULES_DEP := $(firstword $(wildcard $(TARGET_OUT)/lib/modules/*/modules.dep))
 KERNEL_MODULES_DEP := $(if $(KERNEL_MODULES_DEP),$(KERNEL_MODULES_DEP),$(TARGET_OUT)/lib/modules)
 
+# EWA OS: external kernel modules left out of the image (EWAERP_KERNEL_MODULES_EXCLUDE, vendor/ewaerp)
+TARGET_EXTRA_KERNEL_MODULES := $(filter-out $(EWAERP_KERNEL_MODULES_EXCLUDE),$(TARGET_EXTRA_KERNEL_MODULES))
 ALL_EXTRA_MODULES := $(patsubst %,$(TARGET_OUT_INTERMEDIATES)/kmodule/%,$(TARGET_EXTRA_KERNEL_MODULES))
 $(ALL_EXTRA_MODULES): $(TARGET_OUT_INTERMEDIATES)/kmodule/%: $(BUILT_KERNEL_TARGET) | $(ACP)
 	@echo Building additional kernel module $*
