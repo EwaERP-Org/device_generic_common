@@ -13,7 +13,8 @@
 #  - kernel: no source tree path in external kernel modules
 #  - kernel: map paths in debug info of external modules too
 # Modified by EWA ERP, 2026-11: leave out the external kernel modules listed in
-# EWAERP_KERNEL_MODULES_EXCLUDE (vendor/ewaerp)
+# EWAERP_KERNEL_MODULES_EXCLUDE (vendor/ewaerp); every file in lib/modules gets the kernel license
+# in NOTICE.html
 
 TARGET_CLANG_PATH := prebuilts/clang/host/linux-x86/clang-r498229b/bin
 
@@ -119,6 +120,14 @@ $(KERNEL_MODULES_DEP): $(BUILT_KERNEL_TARGET) $(ALL_EXTRA_MODULES)
 		$(subst +,,$(subst $(hide),,$(mk_kernel))) INSTALL_MOD_PATH=$(abspath $(TARGET_OUT)) M=$(abspath $(TARGET_OUT_INTERMEDIATES))/kmodule/$${kmod} modules_install ; \
 	done
 	$(hide) rm -f $(TARGET_OUT)/lib/modules/*/{build,source}
+	# EWA OS: the kernel modules are part of the kernel; each file gets the kernel license in NOTICE.html
+	$(hide) rm -rf $(KERNEL_MODULES_NOTICE_DIR)/lib/modules && \
+	  (cd $(TARGET_OUT) && find lib/modules \( -type f -o -type l \)) | while read f; do \
+	    mkdir -p $(KERNEL_MODULES_NOTICE_DIR)/$$(dirname $$f) && \
+	    cp $(BUILD_SYSTEM)/LINUX_KERNEL_COPYING $(KERNEL_MODULES_NOTICE_DIR)/$$f.txt; done
+
+KERNEL_MODULES_NOTICE_DIR := $(TARGET_OUT_NOTICE_FILES)/src/$(patsubst $(PRODUCT_OUT)/%,%,$(TARGET_OUT))
+$(TARGET_OUT_INTERMEDIATES)/NOTICE.html: $(KERNEL_MODULES_DEP)
 endif
 
 $(BUILT_SYSTEMIMAGE): $(KERNEL_MODULES_DEP)
