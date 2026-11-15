@@ -3,6 +3,8 @@
 #
 # License: GNU Public License v2 or later
 #
+# Modified by EWA ERP, 2026-11: no btattach and hciconfig (the Bluetooth tools of external/hcitools are not
+# in EWA OS)
 
 function set_property()
 {
@@ -296,12 +298,6 @@ function init_hal_bluetooth()
 			done
 			;;
 	esac
-
-	if [ -n "$BTUART_PORT" ]; then
-		set_property hal.bluetooth.uart $BTUART_PORT
-		chown bluetooth.bluetooth $BTUART_PORT
-		start btattach
-	fi
 
 	if [ "$BTLINUX_HAL" = "1" ]; then
 		start btlinux-1.1
@@ -918,8 +914,6 @@ function do_netconsole()
 
 function do_bootcomplete()
 {
-	hciconfig | grep -q hci || pm disable com.android.bluetooth
-
 	init_cpu_governor
 
 	[ -z "$(getprop persist.sys.root_access)" ] && setprop persist.sys.root_access 3

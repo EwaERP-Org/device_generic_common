@@ -1,3 +1,5 @@
+# Modified by EWA ERP, 2026-11: no btattach service (the Bluetooth tools of external/hcitools are not in EWA OS)
+
 on early-init
     write /proc/sys/kernel/ctrl-alt-del 1
 
@@ -113,12 +115,6 @@ service thermal-daemon /vendor/bin/thermal-daemon --adaptive --ignore-cpuid-chec
     user system
     group system
     disabled
-
-service btattach /system/bin/btattach
-    class main
-    disabled
-    oneshot
-    seclabel u:r:bluetooth:s0
 
 service wacom-input /system/bin/wacom-input
     disabled

@@ -18,6 +18,8 @@
 #  - Do not ship FFmpeg codecs
 #  - No Bluetooth vendor library and aptX encoders
 #  - No camera HAL
+# Modified by EWA ERP, 2026-11: no Bluetooth tools from external/hcitools (btattach, hciconfig,
+# hcitool, rtk_hciattach)
 
 # Common packages for Android-x86 platform.
 
@@ -37,7 +39,6 @@ PRODUCT_PACKAGES := \
     lights.default \
     make_ext4fs \
     parted \
-    rtk_hciattach \
     scp \
     sftp \
     ssh \
@@ -84,9 +85,6 @@ PRODUCT_PACKAGES += \
     tune2fs \
 
 PRODUCT_PACKAGES += \
-    btattach \
-    hciconfig \
-    hcitool \
     thermsys \
     thermal-daemon
 
