@@ -19,6 +19,8 @@
 #  - Rename the system to EWA OS
 #  - No Bluetooth
 #  - No camera HAL
+# Modified by EWA ERP, 2026-11: no usb.ids (the repository usbids states the GNU GPL version 3;
+# toybox lsusb works without it)
 
 PRODUCT_DIR := $(dir $(lastword $(filter-out device/common/%,$(filter device/%,$(ALL_PRODUCTS)))))
 
@@ -88,7 +90,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/media_codecs.xml:system/etc/media_codecs.xml \
     $(LOCAL_PATH)/media_profiles.xml:system/etc/media_profiles.xml \
     $(LOCAL_PATH)/pciids/pci.ids:system/vendor/etc/pci.ids \
-    $(LOCAL_PATH)/usbids/usb.ids:system/vendor/etc/usb.ids \
     $(LOCAL_PATH)/fstab.internal.x86:system/vendor/etc/fstab.internal.x86 \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:system/etc/media_codecs_google_audio.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_c2.xml:system/etc/media_codecs_google_c2.xml \
